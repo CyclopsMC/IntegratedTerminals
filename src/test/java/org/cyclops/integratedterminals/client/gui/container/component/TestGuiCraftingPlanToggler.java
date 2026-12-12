@@ -7,7 +7,10 @@ import static org.cyclops.integratedterminals.client.gui.container.component.Gui
 import static org.cyclops.integratedterminals.client.gui.container.component.GuiCraftingPlanToggler.CraftingPlanDisplayMode.NONE;
 import static org.cyclops.integratedterminals.client.gui.container.component.GuiCraftingPlanToggler.CraftingPlanDisplayMode.TREE;
 import static org.cyclops.integratedterminals.client.gui.container.component.GuiCraftingPlanToggler.getDefaultDisplayMode;
+import static org.cyclops.integratedterminals.client.gui.container.component.GuiCraftingPlanToggler.isDisplayModeAvailable;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 /**
  * @author rubensworks
@@ -54,6 +57,18 @@ public class TestGuiCraftingPlanToggler {
         assertEquals(GRAPH, getDefaultDisplayMode(true, true, TREE, true, false));
         assertEquals(FLAT, getDefaultDisplayMode(true, true, TREE, false, false));
         assertEquals(TREE, getDefaultDisplayMode(true, true, TREE, true, true));
+    }
+
+    @Test
+    public void testDisplayModeAvailable() {
+        assertTrue(isDisplayModeAvailable(NONE, false, false));
+        assertTrue(isDisplayModeAvailable(GRAPH, true, false));
+        assertTrue(isDisplayModeAvailable(TREE, true, false));
+        assertTrue(isDisplayModeAvailable(FLAT, false, true));
+        // A finished job first loses its tree, then its flat plan
+        assertFalse(isDisplayModeAvailable(GRAPH, false, true));
+        assertFalse(isDisplayModeAvailable(TREE, false, true));
+        assertFalse(isDisplayModeAvailable(FLAT, true, false));
     }
 
 }
