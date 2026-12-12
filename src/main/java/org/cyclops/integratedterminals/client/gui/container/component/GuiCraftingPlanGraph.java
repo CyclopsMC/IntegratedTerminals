@@ -1083,7 +1083,7 @@ public class GuiCraftingPlanGraph extends AbstractWidget implements IGuiCrafting
 
     @Override
     public boolean mouseClicked(MouseButtonEvent mouse, boolean isDoubleClick) {
-        if (mouse.button() != 0 || !isInViewport(mouse.x(), mouse.y())) {
+        if (!mouse.isLeftMouse() || !isInViewport(mouse.x(), mouse.y())) {
             return false;
         }
         CraftingPlanGraphLayout.Placement<GuiCraftingPlan.Element> placement = getPlacementAt(mouse.x(), mouse.y());
