@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalCraftingPlan;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalCraftingPlanFlat;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalStorageTabIngredientCraftingHandler;
-import org.cyclops.integratedterminals.core.helper.ValueIOHelpers;
+import org.cyclops.cyclopscore.helper.IModHelpers;
 
 
 /**
@@ -36,7 +36,7 @@ public class HandlerWrappedTerminalCraftingPlan {
         ITerminalStorageTabIngredientCraftingHandler handler = craftingPlan.getHandler();
         CompoundTag tag = new CompoundTag();
         tag.putString("craftingPlanHandler", handler.getId().toString());
-        tag.put("flatPlan", ValueIOHelpers.valueOutputToNbt(o -> handler.serializeCraftingPlanFlat(o, craftingPlan.getCraftingPlanFlat()), lookupProvider));
+        tag.put("flatPlan", IModHelpers.get().getMinecraftHelpers().valueOutputToNbt(o -> handler.serializeCraftingPlanFlat(o, craftingPlan.getCraftingPlanFlat()), lookupProvider));
         return tag;
     }
 
@@ -44,7 +44,7 @@ public class HandlerWrappedTerminalCraftingPlan {
         String handlerId = tag.getString("craftingPlanHandler").orElseThrow();
         ITerminalStorageTabIngredientCraftingHandler handler = TerminalStorageTabIngredientCraftingHandlers.REGISTRY
                 .getHandler(Identifier.parse(handlerId));
-        ITerminalCraftingPlanFlat craftingPlanFlat = ValueIOHelpers.valueInputFromNbt(tag.getCompound("flatPlan").orElseThrow(), lookupProvider, handler::deserializeCraftingPlanFlat);
+        ITerminalCraftingPlanFlat craftingPlanFlat = IModHelpers.get().getMinecraftHelpers().valueInputFromNbt(tag.getCompound("flatPlan").orElseThrow(), lookupProvider, handler::deserializeCraftingPlanFlat);
 
         return new HandlerWrappedTerminalCraftingPlan(handler, craftingPlanFlat);
     }

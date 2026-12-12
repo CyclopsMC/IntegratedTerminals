@@ -7,7 +7,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import org.cyclops.cyclopscore.helper.IModHelpers;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalStorageTabIngredientCraftingHandler;
-import org.cyclops.integratedterminals.core.helper.ValueIOHelpers;
 import org.cyclops.integratedterminals.core.terminalstorage.crafting.TerminalStorageTabIngredientCraftingHandlers;
 
 /**
@@ -64,7 +63,7 @@ public class CraftingJobGuiData {
         int channel = packetBuffer.readInt();
         ITerminalStorageTabIngredientCraftingHandler handler = TerminalStorageTabIngredientCraftingHandlers.REGISTRY.getHandler(
                 Identifier.parse(packetBuffer.readUtf(32767)));
-        Object craftingJob = ValueIOHelpers.valueInputFromNbt(packetBuffer.readNbt(), packetBuffer.registries(), handler::deserializeCraftingJobId);
+        Object craftingJob = IModHelpers.get().getMinecraftHelpers().valueInputFromNbt(packetBuffer.readNbt(), packetBuffer.registries(), handler::deserializeCraftingJobId);
         return new CraftingJobGuiData(
                 pos,
                 side,
