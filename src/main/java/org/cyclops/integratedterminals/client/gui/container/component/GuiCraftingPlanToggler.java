@@ -53,17 +53,28 @@ public class GuiCraftingPlanToggler {
      * This can be called before the gui size is determined.
      */
     public void resolveDisplayMode() {
-        // Determine available display modes
-        if (this.craftingPlanDisplayMode == null) {
-            this.craftingPlanDisplayMode = getDefaultDisplayMode(this.craftingPlanSupplier.get() != null,
-                    this.craftingPlanFlatSupplier.get() != null, preferredDisplayMode,
+        boolean hasTree = this.craftingPlanSupplier.get() != null;
+        boolean hasFlat = this.craftingPlanFlatSupplier.get() != null;
+
+        // Determine available display modes, also when the plan of the active mode became unavailable
+        if (this.craftingPlanDisplayMode == null || !isDisplayModeAvailable(this.craftingPlanDisplayMode, hasTree, hasFlat)) {
+            this.craftingPlanDisplayMode = getDefaultDisplayMode(hasTree, hasFlat, preferredDisplayMode,
                     GeneralConfig.terminalStorageDefaultToCraftingPlanGraph, isTreeListEnabled());
         }
+    }
 
-        // Reset display mode if both plan views became empty
-        if (this.craftingPlanFlatSupplier.get() == null && this.craftingPlanSupplier.get() == null) {
-            this.craftingPlanDisplayMode = CraftingPlanDisplayMode.NONE;
-        }
+    /**
+     * @param mode A display mode.
+     * @param hasTree If a tree-based plan is available.
+     * @param hasFlat If a flattened plan is available.
+     * @return If the plan that the given mode shows is available.
+     */
+    public static boolean isDisplayModeAvailable(CraftingPlanDisplayMode mode, boolean hasTree, boolean hasFlat) {
+        return switch (mode) {
+            case NONE -> true;
+            case TREE, GRAPH -> hasTree;
+            case FLAT -> hasFlat;
+        };
     }
 
     /**
