@@ -66,7 +66,7 @@ public class GameTestTerminalCraftingPlanMissing {
 
                 // Plan 2 chests, but take 10 of their 16 planks away before the job is started
                 ITerminalCraftingPlan<Integer> plan = handler.calculateCraftingPlan(network, IPositionedAddonsNetworkIngredients.DEFAULT_CHANNEL,
-                        new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, recipe), 2);
+                        new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, recipe, -1), 2);
                 if (plan.getStatus() != TerminalCraftingJobStatus.UNSTARTED) {
                     // The planks are not indexed in storage yet
                     return;
@@ -75,7 +75,7 @@ public class GameTestTerminalCraftingPlanMissing {
                 try {
                     CraftingHelpers.scheduleCraftingJobs(CraftingHelpers.getCraftingNetworkChecked(network),
                             CraftingHelpers.getNetworkStorageGetter(network, IPositionedAddonsNetworkIngredients.DEFAULT_CHANNEL, false),
-                            ((TerminalCraftingPlanCraftingJobDependencyGraph) plan).getCraftingJobDependencyGraph(), true, null);
+                            ((TerminalCraftingPlanCraftingJobDependencyGraph) plan).getCraftingJobDependencyGraph(), true, null, false);
                 } catch (UnavailableCraftingInterfacesException e) {
                     helper.fail("The crafting job could not be started");
                 }

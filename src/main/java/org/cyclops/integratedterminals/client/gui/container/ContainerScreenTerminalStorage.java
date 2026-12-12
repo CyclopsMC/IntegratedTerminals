@@ -8,12 +8,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -316,22 +317,25 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float f = guiGraphics.partialTicks();
         this.extractTransparentBackground(guiGraphics);
         this.renderBgTab(guiGraphics, f, mouseX, mouseY);
         this.renderBgPlayerInventory(guiGraphics, f, mouseX, mouseY);
 
         if (hasChannelField()) {
-            fieldChannel.extractRenderState(guiGraphics, mouseX, mouseY, f);
+            fieldChannel.extractRenderState(guiGraphics);
         }
         if (hasSearchField()) {
-            fieldSearch.extractRenderState(guiGraphics, mouseX, mouseY, f);
+            fieldSearch.extractRenderState(guiGraphics);
         }
         drawTabsBackground(guiGraphics);
         drawTabContents(guiGraphics, getMenu().getSelectedTab(), getMenu().getSelectedChannel(), DrawLayer.BACKGROUND,
                 f, getGuiLeftTotal() + getSlotsOffsetX(), getGuiTopTotal() + getSlotsOffsetY(), mouseX, mouseY);
         if (hasScrollbar()) {
-            scrollBar.extractWidgetRenderState(guiGraphics, mouseX, mouseY, f);
+            scrollBar.extractWidgetRenderState(guiGraphics);
         }
 
         Optional<ITerminalStorageTabClient<?>> tabOptional = getSelectedClientTab();
@@ -344,7 +348,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             ITerminalStorageTabCommon.SlotPositionFactors factors = new ITerminalStorageTabCommon.SlotPositionFactors(offsetX, offsetY, gridXSize, gridYSize, playerInventoryOffsetX, playerInventoryOffsetY);
             for (ITerminalButton button : tab.getButtons()) {
                 Button guiButton = button.getClient().createButton(button.getX(leftPos, BUTTONS_OFFSET_X, gridXSize, gridYSize, playerInventoryOffsetX, playerInventoryOffsetY), button.getY(topPos, BUTTONS_OFFSET_Y + offset, gridXSize, gridYSize, playerInventoryOffsetX, playerInventoryOffsetY));
-                guiButton.extractRenderState(guiGraphics, mouseX, mouseY, f);
+                guiButton.extractRenderState(guiGraphics);
                 if (button.isInLeftColumn()) {
                     offset += BUTTONS_OFFSET + guiButton.getHeight();
                 }
@@ -377,7 +381,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             int renderRows = Math.min(3, rows - j); // Try rendering multiple rows for optimizing efficiency (if possible)
             for (int i = 0; i < columns; i++) {
                 int renderColumns = Math.min(9, columns - i); // Try rendering multiple columns for optimizing efficiency (if possible)
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + getSlotsOffsetX() - 1 + i * IModHelpers.get().getGuiHelpers().getSlotSize(), topPos + getSlotsOffsetY() - 1 + j * IModHelpers.get().getGuiHelpers().getSlotSize(), 80, 34, IModHelpers.get().getGuiHelpers().getSlotSize() * renderColumns, IModHelpers.get().getGuiHelpers().getSlotSize() * renderRows, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + getSlotsOffsetX() - 1 + i * IModHelpers.get().getGuiHelpers().getSlotSize(), topPos + getSlotsOffsetY() - 1 + j * IModHelpers.get().getGuiHelpers().getSlotSize(), 80, 34, IModHelpers.get().getGuiHelpers().getSlotSize() * renderColumns, IModHelpers.get().getGuiHelpers().getSlotSize() * renderRows, 256, 256);
                 i += renderColumns - 1;
             }
             j += renderRows - 1;
@@ -385,16 +389,16 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
 
         // Scrollbar background
         if (hasScrollbar()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + getGridXSize() + 32, topPos + SCROLL_Y - 1, 20, 12, 14, 1, 256, 256); // top
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + getGridXSize() + 32, topPos + SCROLL_Y - 1, 20, 12, 14, 1, 256, 256); // top
             blitRescalable(guiGraphics, this.texture, leftPos + getGridXSize() + 32, topPos + SCROLL_Y, 20, 13, 14, 1, 256, 256, 14, getScrollHeight() - 2, -1); // middle
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + getGridXSize() + 32, topPos + SCROLL_Y + getScrollHeight() - 2, 20, 101, 14, 1, 256, 256); // bottom
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + getGridXSize() + 32, topPos + SCROLL_Y + getScrollHeight() - 2, 20, 101, 14, 1, 256, 256); // bottom
         }
 
         // Textbox background
         if (hasSearchField()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + SEARCH_X - 1, topPos + SEARCH_Y - 2, 28, 0, 1, SEARCH_HEIGHT - 8, 256, 256); // left
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + SEARCH_X - 1, topPos + SEARCH_Y - 2, 28, 0, 1, SEARCH_HEIGHT - 8, 256, 256); // left
             blitRescalable(guiGraphics, this.texture, leftPos + SEARCH_X, topPos + SEARCH_Y - 2, 29, 0, 1, SEARCH_HEIGHT - 8, 256, 256, getSearchWidth(), SEARCH_HEIGHT - 8, -1); // middle
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + SEARCH_X + getSearchWidth() - 1, topPos + SEARCH_Y - 2, 117, 0, 1, SEARCH_HEIGHT - 8, 256, 256); // right
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + SEARCH_X + getSearchWidth() - 1, topPos + SEARCH_Y - 2, 117, 0, 1, SEARCH_HEIGHT - 8, 256, 256); // right
         }
 
         // Render tab-specific things
@@ -414,10 +418,10 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
         int cornerSize = 7;
 
         // Corners
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, cornerSize, 0, cornerSize, cornerSize, 256, 256); // top-left
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - cornerSize, y, 0, 0, cornerSize, cornerSize, 256, 256); // top-right
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + width - cornerSize, y + height - cornerSize, cornerSize * 2, 0, cornerSize, cornerSize, 256, 256); // bottom-right
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + height - cornerSize, cornerSize * 3, 0, cornerSize, cornerSize, 256, 256); // bottom-left
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, cornerSize, 0, cornerSize, cornerSize, 256, 256); // top-left
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + width - cornerSize, y, 0, 0, cornerSize, cornerSize, 256, 256); // top-right
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x + width - cornerSize, y + height - cornerSize, cornerSize * 2, 0, cornerSize, cornerSize, 256, 256); // bottom-right
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y + height - cornerSize, cornerSize * 3, 0, cornerSize, cornerSize, 256, 256); // bottom-left
 
         // Sides
         blitRescalable(guiGraphics, texture, x + cornerSize, y, cornerSize + 4, 0, 1, cornerSize, 256, 256, width - cornerSize * 2, cornerSize, -1); // top
@@ -431,7 +435,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
 
     public static void blitRescalable(GuiGraphicsExtractor guiGraphics, Identifier texture, int x, int y, float uOffset, float vOffset, int uWidth, int vHeight, int textureWidth, int textureHeight, int realWidth, int realHeight, int color) {
         guiGraphics.innerBlit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 x,
                 x + realWidth,
@@ -447,16 +451,18 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
 
     protected void renderBgPlayerInventory(GuiGraphicsExtractor guiGraphics, float f, int mouseX, int mouseY) {
         // Render player inventory
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + (getGridXSize() / 2) - (9 * IModHelpers.get().getGuiHelpers().getSlotSize() / 2) + getPlayerInventoryOffsetX() + 3, topPos + 52 + getGridYSize() + getPlayerInventoryOffsetY() , 34, 24, 216, 93, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + (getGridXSize() / 2) - (9 * IModHelpers.get().getGuiHelpers().getSlotSize() / 2) + getPlayerInventoryOffsetX() + 3, topPos + 52 + getGridYSize() + getPlayerInventoryOffsetY() , 34, 24, 216, 93, 256, 256);
 
         // Variable-based filter slots
         if (hasVariableFilterSlots()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, leftPos + (getGridXSize() / 2) + (9 * IModHelpers.get().getGuiHelpers().getSlotSize() / 2) + getPlayerInventoryOffsetX() + 57, topPos + 61 + getGridYSize() + getPlayerInventoryOffsetY(), 0, 12, 20, 57, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, leftPos + (getGridXSize() / 2) + (9 * IModHelpers.get().getGuiHelpers().getSlotSize() / 2) + getPlayerInventoryOffsetX() + 57, topPos + 61 + getGridYSize() + getPlayerInventoryOffsetY(), 0, 12, 20, 57, 256, 256);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         // super.drawGuiContainerForegroundLayer(matrixStack, mouseX, mouseY);
         drawTabsForeground(guiGraphics, mouseX, mouseY);
         drawNoTabSelectedHint(guiGraphics);
@@ -498,7 +504,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
         });
 
         // Draw save defaults button
-        if (buttonSetDefaults.isHoveredOrFocused()) {
+        if (buttonSetDefaults.isHighlighted()) {
             List<Component> lines = Lists.newArrayList();
             lines.add(Component.translatable("gui.integratedterminals.terminal_storage.setdefaults"));
             lines.add(Component.translatable("gui.integratedterminals.terminal_storage.setdefaults.info")
@@ -508,17 +514,19 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
     }
 
     @Override
-    protected void extractSlots(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractSlots(guiGraphics, mouseX, mouseY);
+    protected void extractSlots(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        super.extractSlots(guiGraphics);
 
         // Postpone this until after all slots are rendered, to ensure it is rendered in front of other slots.
         drawActiveStorageSlotItem(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics) {
         if (hasScrollbar()) {
-            scrollBar.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            scrollBar.extractWidgetRenderState(guiGraphics);
         }
 
         Identifier oldTexture = this.texture;
@@ -529,7 +537,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             }
         });
 
-        super.drawCurrentScreen(guiGraphics, mouseX, mouseY, partialTicks);
+        super.drawCurrentScreen(guiGraphics);
 
         // Draw slots
         for (int i1 = 0; i1 < getMenu().slots.size(); ++i1) {
@@ -597,7 +605,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
     }
 
     protected void playButtonClickSound() {
-        this.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     @Override
@@ -717,7 +725,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
                 this.clicked = false; // To avoid handling this click again on mouse release
                 Slot playerSlot = getSlotUnderMouse();
                 if (tab.handleClick(getMenu(), getMenu().getSelectedChannel(), slot, mouse.button(),
-                        this.hasClickedOutside(mouse.x(), mouse.y(), this.leftPos, this.topPos),
+                        this.hasClickedOutside(mouse.x(), mouse.y()),
                         this.hasClickedInStorage(mouse.x(), mouse.y()),
                         playerSlot != null ? playerSlot.index : -1, false)) {
                     return true;
@@ -734,7 +742,8 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
 
     @Nullable
     public Slot getSlotUnderMouse() {
-        Slot slot = this.hoveredSlot;
+        SlotWidget hoveredSlotWidget = this.getHoveredSlot();
+        Slot slot = hoveredSlotWidget != null ? hoveredSlotWidget.slot() : null;
         // Safety for hacky disabled slots
         if (slot != null && slot.x < 0) {
             return null;
@@ -824,7 +833,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
                 Slot playerSlot = getSlotUnderMouse();
 
                 // Handle clicks on storage slots
-                boolean hasClickedOutside = this.hasClickedOutside(mouse.x(), mouse.y(), this.leftPos, this.topPos);
+                boolean hasClickedOutside = this.hasClickedOutside(mouse.x(), mouse.y());
                 boolean hasClickedInStorage = this.hasClickedInStorage(mouse.x(), mouse.y());
                 if (tabOptional.get().handleClick(getMenu(), getMenu().getSelectedChannel(), slot, mouse.button(),
                         hasClickedOutside, hasClickedInStorage, playerSlot != null ? playerSlot.index : -1, false)) {
@@ -845,7 +854,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             Slot playerSlot = getSlotUnderMouse();
 
             // Handle clicks on storage slots
-            boolean hasClickedOutside = this.hasClickedOutside(mouseX, mouseY, this.leftPos, this.topPos);
+            boolean hasClickedOutside = this.hasClickedOutside(mouseX, mouseY);
             boolean hasClickedInStorage = this.hasClickedInStorage(mouseX, mouseY);
             if (tabOptional.get().handleScroll(getMenu(), getMenu().getSelectedChannel(), slot, delta,
                     hasClickedOutside, hasClickedInStorage, playerSlot != null ? playerSlot.index : -1)) {
@@ -909,7 +918,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             swallowNextCharacter = false;
             return true;
         }
-        if (handleKeyCodeFirst(new KeyEvent(evt.codepoint(), 0, 0))) {
+        if (handleKeyCodeFirst(new KeyEvent(evt.codepoint(), 0, 0, false))) {
             return true;
         }
         if (fieldSearch.isFocused()) {
@@ -919,7 +928,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             }
             return true;
         }
-        return handleKeyCodeLast(new KeyEvent(evt.codepoint(), 0, 0)) || super.charTyped(evt);
+        return handleKeyCodeLast(new KeyEvent(evt.codepoint(), 0, 0, false)) || super.charTyped(evt);
     }
 
     @Override
@@ -1023,7 +1032,7 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
             int textureY = selected ? TAB_SELECTED_TEXTURE_Y : TAB_UNSELECTED_TEXTURE_Y;
 
             // Draw background
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y, textureX, textureY, width, height, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, x, y, textureX, textureY, width, height, 256, 256);
 
             // Draw icon
             guiGraphics.item(tab.getIcon(), x + TAB_ICON_OFFSET, y + TAB_ICON_OFFSET);

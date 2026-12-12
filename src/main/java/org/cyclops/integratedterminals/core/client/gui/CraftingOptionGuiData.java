@@ -4,8 +4,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.ValueInput;
 import org.cyclops.commoncapabilities.api.ingredient.IngredientComponent;
-import org.cyclops.cyclopscore.helper.IModHelpers;
 import org.cyclops.integratedterminals.api.terminalstorage.location.ITerminalStorageLocation;
+import org.cyclops.integratedterminals.core.helper.ValueIOHelpers;
 import org.cyclops.integratedterminals.core.terminalstorage.crafting.HandlerWrappedTerminalCraftingOption;
 import org.cyclops.integratedterminals.core.terminalstorage.crafting.HandlerWrappedTerminalCraftingPlan;
 import org.cyclops.integratedterminals.core.terminalstorage.location.TerminalStorageLocations;
@@ -97,11 +97,11 @@ public class CraftingOptionGuiData<T, M, L> {
         packetBuffer.writeInt(amount);
         packetBuffer.writeBoolean(craftingOption != null);
         if (craftingOption != null) {
-            packetBuffer.writeNbt(IModHelpers.get().getMinecraftHelpers().valueOutputToNbt(o -> HandlerWrappedTerminalCraftingOption.serialize(o, craftingOption), packetBuffer.registryAccess()));
+            packetBuffer.writeNbt(ValueIOHelpers.valueOutputToNbt(o -> HandlerWrappedTerminalCraftingOption.serialize(o, craftingOption), packetBuffer.registries()));
         }
         packetBuffer.writeBoolean(craftingPlan != null);
         if (craftingPlan != null) {
-            packetBuffer.writeNbt(HandlerWrappedTerminalCraftingPlan.serialize(packetBuffer.registryAccess(), craftingPlan));
+            packetBuffer.writeNbt(HandlerWrappedTerminalCraftingPlan.serialize(packetBuffer.registries(), craftingPlan));
         }
         packetBuffer.writeIdentifier(location.getName());
         location.writeToPacketBuffer(packetBuffer, locationInstance);
@@ -114,11 +114,11 @@ public class CraftingOptionGuiData<T, M, L> {
         int amount = packetBuffer.readInt();
         HandlerWrappedTerminalCraftingOption craftingOption = null;
         if (packetBuffer.readBoolean()) {
-            craftingOption = IModHelpers.get().getMinecraftHelpers().valueInputFromNbt(packetBuffer.readNbt(), packetBuffer.registryAccess(), (Function<ValueInput, HandlerWrappedTerminalCraftingOption>) i -> HandlerWrappedTerminalCraftingOption.deserialize(i, component));
+            craftingOption = ValueIOHelpers.valueInputFromNbt(packetBuffer.readNbt(), packetBuffer.registries(), (Function<ValueInput, HandlerWrappedTerminalCraftingOption>) i -> HandlerWrappedTerminalCraftingOption.deserialize(i, component));
         }
         HandlerWrappedTerminalCraftingPlan craftingPlan = null;
         if (packetBuffer.readBoolean()) {
-            craftingPlan = HandlerWrappedTerminalCraftingPlan.deserialize(packetBuffer.registryAccess(), packetBuffer.readNbt());
+            craftingPlan = HandlerWrappedTerminalCraftingPlan.deserialize(packetBuffer.registries(), packetBuffer.readNbt());
         }
         ITerminalStorageLocation<?> location = TerminalStorageLocations.REGISTRY.getLocation(packetBuffer.readIdentifier());
         Object locationInstance = location.readFromPacketBuffer(packetBuffer);

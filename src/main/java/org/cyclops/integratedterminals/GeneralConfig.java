@@ -18,19 +18,19 @@ public class GeneralConfig extends DummyConfigCommon<IModBase> {
     @ConfigurablePropertyCommon(category = "core", comment = "If the version checker should be enabled.")
     public static boolean versionChecker = true;
 
-    @ConfigurablePropertyCommon(category = "core", comment = "The maximum number of terminal storage instances that can be sent in a single packet. Reduce this when you have packet overflows.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "The maximum number of terminal storage instances that can be sent in a single packet. Reduce this when you have packet overflows.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int terminalStoragePacketMaxInstances = 512;
-    @ConfigurablePropertyCommon(category = "core", comment = "The maximum number of terminal storage crafting recipes that can be sent in a single packet. Reduce this when you have packet overflows.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "The maximum number of terminal storage crafting recipes that can be sent in a single packet. Reduce this when you have packet overflows.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int terminalStoragePacketMaxRecipes = 128;
-    @ConfigurablePropertyCommon(category = "core", comment = "If crafting plans should default to the graph-based view. If false, it will default to the flattened view.", isCommandable = true, configLocation = ModConfigLocation.COMMON)
+    @ConfigurablePropertyCommon(category = "core", comment = "If crafting plans should default to the graph-based view. If false, it will default to the flattened view.", isCommandable = true, configLocation = ModConfigLocation.LOCAL)
     public static boolean terminalStorageDefaultToCraftingPlanGraph = true;
     @ConfigurablePropertyCommon(category = "core", comment = "If crafting plans can also be shown as a tree list, next to the graph and compact views.", isCommandable = true, configLocation = ModConfigLocation.CLIENT)
     public static boolean terminalStorageCraftingPlanTreeListEnabled = false;
-    @ConfigurablePropertyCommon(category = "core", comment = "The limit for the number of leaves in a tree-based crafting plan after which it won't be sent to the client anymore.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "The limit for the number of leaves in a tree-based crafting plan after which it won't be sent to the client anymore.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int terminalStorageMaxTreePlanSize = 64;
-    @ConfigurablePropertyCommon(category = "core", comment = "If storage terminals can be ender-upgraded with an eye of ender to gain a tab with the player's ender chest contents.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "If storage terminals can be ender-upgraded with an eye of ender to gain a tab with the player's ender chest contents.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean terminalStorageTabEnderChestEnabled = true;
-    @ConfigurablePropertyCommon(category = "core", comment = "If ender-upgraded storage terminals should emit ender particles.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "If ender-upgraded storage terminals should emit ender particles.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean terminalStorageEnderParticles = false;
 
     @ConfigurablePropertyCommon(category = "machine", comment = "The number of items that should be selected when clicking on an item in the storage terminal.", isCommandable = true)
@@ -57,20 +57,20 @@ public class GeneralConfig extends DummyConfigCommon<IModBase> {
     @ConfigurablePropertyCommon(category = "machine", comment = "If a toast should be shown when a crafting job that you requested has been completed.", isCommandable = true, configLocation = ModConfigLocation.CLIENT)
     public static boolean craftingJobFinishedToast = true;
 
-    @ConfigurablePropertyCommon(category = "core", comment = "The number of threads that the crafting plan calculator can use.", minimalValue = 1, requiresMcRestart = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "The number of threads that the crafting plan calculator can use.", minimalValue = 1, requiresMcRestart = true, configLocation = ModConfigLocation.SYNCED)
     public static int craftingPlannerThreads = 2;
 
     // TODO: consider removing this in next major.
-    @ConfigurablePropertyCommon(category = "core", comment = "If the crafting planners can work on separate thread. WARNING: THIS IS UNSAFE, AND WILL CAUSE SOME JOBS TO FAIL!!!", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "If the crafting planners can work on separate thread. WARNING: THIS IS UNSAFE, AND WILL CAUSE SOME JOBS TO FAIL!!!", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean craftingPlannerEnableMultithreading = false;
-    @ConfigurablePropertyCommon(category = "core", comment = "If client-directed packets should be serialized in a separate thread.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "core", comment = "If client-directed packets should be serialized in a separate thread.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean packetSerializationEnableMultithreading = true;
     @ConfigurablePropertyCommon(category = "core", comment = "If client-received packets should be deserialized in a separate thread.", isCommandable = true, configLocation = ModConfigLocation.CLIENT)
     public static boolean packetDeserializationEnableMultithreading = true;
 
-    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the crafting terminal.", minimalValue = 0, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the crafting terminal.", minimalValue = 0, configLocation = ModConfigLocation.SYNCED)
     public static int terminalCraftingBaseConsumption = 1;
-    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the storage terminal.", minimalValue = 0, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the storage terminal.", minimalValue = 0, configLocation = ModConfigLocation.SYNCED)
     public static int terminalStorageBaseConsumption = 2;
 
     @ConfigurablePropertyCommon(category = "general", comment = "If the search box and button states should be synchronized between the item storage and crafting tabs.", isCommandable = true, configLocation = ModConfigLocation.CLIENT)

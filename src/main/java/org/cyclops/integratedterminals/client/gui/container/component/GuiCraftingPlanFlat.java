@@ -29,7 +29,7 @@ import java.util.List;
  * A gui component for visualizing {@link CraftingOptionGuiData} as a flat list.
  *
  * The using gui must call the following methods from its respective method:
- * * {@link #extractRenderState(GuiGraphicsExtractor, int, int, float)}
+ * * {@link #extractRenderState(GuiGraphicsExtractor)}
  * * {@link #drawGuiContainerBackgroundLayer(GuiGraphicsExtractor, float, int, int)}
  * * {@link #drawGuiContainerForegroundLayer(GuiGraphicsExtractor, int, int)}
  * * {@link #mouseScrolled(double, double, double, double)}}
@@ -94,7 +94,7 @@ public class GuiCraftingPlanFlat extends AbstractWidget implements IGuiCraftingP
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int p_268034_, int p_268009_, float p_268085_) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 
     }
 
@@ -195,7 +195,7 @@ public class GuiCraftingPlanFlat extends AbstractWidget implements IGuiCraftingP
         header.drawBackground(guiGraphics, guiLeft + getX(), guiTop + getY(), GuiCraftingPlan.VIEW_WIDTH);
 
         drawGuiContainerLayer(guiGraphics, guiLeft, guiTop, ContainerScreenTerminalStorage.DrawLayer.BACKGROUND, partialTicks, mouseX, mouseY);
-        scrollBar.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        scrollBar.extractWidgetRenderState(guiGraphics);
     }
 
     public void drawGuiContainerForegroundLayer(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {

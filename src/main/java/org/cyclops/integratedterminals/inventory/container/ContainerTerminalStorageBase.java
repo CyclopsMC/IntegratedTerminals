@@ -159,7 +159,7 @@ public abstract class ContainerTerminalStorageBase<L> extends InventoryContainer
 
         for(int k = 0; k < 4; ++k) {
             final EquipmentSlot equipmentslot = SLOT_IDS[k];
-            this.addSlot(new Slot(inventory, 39 - k, -7 + (k % 2) * 18, 152 + ((int) Math.floor(k / 2)) * 18) {
+            this.addSlot(new Slot(inventory, 39 - k, -7 + (k % 2) * 18, 152 + ((int) Math.floor(k / 2)) * 18, Slot.Section.EQUIPMENT) {
                 public int getMaxStackSize() {
                     return 1;
                 }
@@ -178,7 +178,7 @@ public abstract class ContainerTerminalStorageBase<L> extends InventoryContainer
                 }
             });
         }
-        this.addSlot(new Slot(inventory, 40, 2, 201) {
+        this.addSlot(new Slot(inventory, 40, 2, 201, Slot.Section.EQUIPMENT) {
             public Identifier getNoItemIcon() {
                 return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
             }

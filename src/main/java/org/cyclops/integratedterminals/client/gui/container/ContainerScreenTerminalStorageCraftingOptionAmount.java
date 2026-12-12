@@ -187,16 +187,21 @@ public class ContainerScreenTerminalStorageCraftingOptionAmount<L, C extends Con
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-        numberField.extractRenderState(guiGraphics, mouseX - leftPos, mouseY - topPos, partialTicks);
-        scrollBar.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
+        super.extractBackground(guiGraphics);
+        numberField.extractRenderState(guiGraphics);
+        scrollBar.extractWidgetRenderState(guiGraphics);
 
         drawOutputSlots(guiGraphics, leftPos, topPos, partialTicks, mouseX - leftPos, mouseY - topPos, ContainerScreenTerminalStorage.DrawLayer.BACKGROUND);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         // super.drawGuiContainerForegroundLayer(matrixStack, mouseX, mouseY);
 
         drawOutputSlots(guiGraphics, 0, 0, 0, mouseX, mouseY, ContainerScreenTerminalStorage.DrawLayer.FOREGROUND);

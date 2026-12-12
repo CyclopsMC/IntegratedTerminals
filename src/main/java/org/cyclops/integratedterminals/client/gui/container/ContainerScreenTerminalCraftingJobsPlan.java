@@ -179,8 +179,8 @@ public class ContainerScreenTerminalCraftingJobsPlan extends ContainerScreenTerm
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         ITerminalCraftingPlanFlat craftingPlanFlat = getCraftingPlanFlat();
         if (this.activeView != null && craftingPlanFlat != null) {
             // The graph also counts the jobs that are already done, which the flattened plan no longer contains
@@ -194,8 +194,10 @@ public class ContainerScreenTerminalCraftingJobsPlan extends ContainerScreenTerm
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        super.extractLabels(guiGraphics);
         ITerminalCraftingPlanFlat craftingPlanFlat = getCraftingPlanFlat();
         if (this.activeView != null && craftingPlanFlat != null && craftingPlanFlat.getStatus().isValid()) {
             // Explain an unknown remaining duration when hovering it, as the plan header no longer shows it for running jobs

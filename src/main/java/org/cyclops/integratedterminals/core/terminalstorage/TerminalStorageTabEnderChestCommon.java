@@ -63,7 +63,7 @@ public class TerminalStorageTabEnderChestCommon implements ITerminalStorageTabCo
             for (int column = 0; column < COLUMNS; column++) {
                 int finalRow = row;
                 int finalColumn = column;
-                Slot slot = new Slot(enderChestInventory, column + row * COLUMNS, 0, 0) {
+                Slot slot = new Slot(enderChestInventory, column + row * COLUMNS, 0, 0, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return isAvailable() && super.mayPlace(stack);

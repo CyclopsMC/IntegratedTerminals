@@ -171,11 +171,14 @@ public abstract class ContainerScreenTerminalCraftingPlanBase<C extends Containe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
         if (this.guiCraftingPlanToggler.getCraftingPlanDisplayMode() == GuiCraftingPlanToggler.CraftingPlanDisplayMode.GRAPH) {
             ContainerScreenTerminalStorage.drawPanel(guiGraphics, TEXTURE_PANEL, leftPos, topPos, imageWidth, imageHeight);
         } else {
-            super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+            super.extractBackground(guiGraphics);
         }
         if (this.activeView != null) {
             activeView.drawGuiContainerBackgroundLayer(guiGraphics, partialTicks, mouseX, mouseY);
@@ -186,17 +189,19 @@ public abstract class ContainerScreenTerminalCraftingPlanBase<C extends Containe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         if (this.activeView != null) {
             activeView.drawGuiContainerForegroundLayer(guiGraphics, mouseX, mouseY);
         }
     }
 
     @Override
-    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.drawCurrentScreen(guiGraphics, mouseX, mouseY, partialTicks);
+    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics) {
+        super.drawCurrentScreen(guiGraphics);
         if (this.activeView != null) {
-            activeView.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            activeView.extractRenderState(guiGraphics);
         }
     }
 

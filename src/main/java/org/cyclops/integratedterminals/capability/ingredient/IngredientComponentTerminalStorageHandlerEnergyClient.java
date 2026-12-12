@@ -4,8 +4,8 @@ import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -42,7 +42,7 @@ public class IngredientComponentTerminalStorageHandlerEnergyClient implements II
             if (layer == ContainerScreenTerminalStorage.DrawLayer.BACKGROUND){
 
                 // Draw background
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Images.ICONS, x, y, 0, 240, IModHelpers.get().getGuiHelpers().getSlotSizeInner(), IModHelpers.get().getGuiHelpers().getSlotSizeInner(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, Images.ICONS, x, y, 0, 240, IModHelpers.get().getGuiHelpers().getSlotSizeInner(), IModHelpers.get().getGuiHelpers().getSlotSizeInner(), 256, 256);
 
                 // Draw progress
                 int progressScaled;

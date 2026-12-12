@@ -70,7 +70,7 @@ public class IngredientComponentTerminalStorageHandlerItemStackClient implements
     public Predicate<ItemStack> getInstanceFilterPredicate(SearchMode searchMode, String query) {
         Predicate<String> matcher = IngredientQueryMatchers.containsQuery(query);
         return switch (searchMode) {
-            case MOD -> i -> matcher.test(Optional.ofNullable(i.getItem().getCreatorModId(Minecraft.getInstance().getConnection().registryAccess(), i))
+            case MOD -> i -> matcher.test(Optional.ofNullable(i.getItem().getCreatorModId(i))
                     .orElse("minecraft").toLowerCase(Locale.ENGLISH));
             case TOOLTIP -> i -> i.getTooltipLines(Item.TooltipContext.of(Minecraft.getInstance().player.registryAccess()), Minecraft.getInstance().player, TooltipFlag.Default.NORMAL).stream()
                     .anyMatch(s -> matcher.test(s.getString().toLowerCase(Locale.ENGLISH)));

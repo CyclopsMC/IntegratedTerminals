@@ -59,7 +59,7 @@ public class GameTestTerminalCraftingPlanPreview {
 
             ITerminalCraftingPlan<Integer> plan = new TerminalStorageTabIngredientCraftingHandlerCraftingNetwork()
                     .calculateCraftingPlan(network, IPositionedAddonsNetworkIngredients.DEFAULT_CHANNEL,
-                            new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, recipe), 1);
+                            new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, recipe, -1), 1);
             helper.assertValueEqual(plan.getStatus(), TerminalCraftingJobStatus.UNSTARTED, "Status of the plan");
 
             // The chest takes nothing from storage, as its planks are crafted first

@@ -141,7 +141,7 @@ public class GameTestTerminalCraftingJobFinishedEvent {
             helper.fail("No recipe was available in the network for " + output);
         }
         ITerminalCraftingPlan<Integer> craftingPlan = handler.calculateCraftingPlan(network, channel,
-                new TerminalCraftingOptionRecipeDefinition<>(IngredientComponents.ITEMSTACK, recipes.next()),
+                new TerminalCraftingOptionRecipeDefinition<>(IngredientComponents.ITEMSTACK, recipes.next(), -1),
                 output.getCount());
         try {
             handler.startCraftingJob(network, channel, craftingPlan, mockPlayer(helper, initiator), true);

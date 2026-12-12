@@ -10,7 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
  * A gui component that visualizes a crafting plan.
  *
  * The using gui must call the following methods from its respective method:
- * * {@link #extractRenderState(GuiGraphicsExtractor, int, int, float)}
+ * * {@link #extractRenderState(GuiGraphicsExtractor)}
  * * {@link #drawGuiContainerBackgroundLayer(GuiGraphicsExtractor, float, int, int)}
  * * {@link #drawGuiContainerForegroundLayer(GuiGraphicsExtractor, int, int)}
  * * {@link #mouseScrolled(double, double, double, double)}

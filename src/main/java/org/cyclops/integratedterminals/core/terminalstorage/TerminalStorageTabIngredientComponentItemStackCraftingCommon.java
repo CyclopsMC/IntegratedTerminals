@@ -87,7 +87,7 @@ public class TerminalStorageTabIngredientComponentItemStackCraftingCommon
                 int finalJ = j;
                 int finalI = i;
                 slots.add(Pair.of(
-                        new Slot(this.inventoryCrafting, j + i * 3, 31 + j * 18 + 28, 58 + i * 18 + 7),
+                        new Slot(this.inventoryCrafting, j + i * 3, 31 + j * 18 + 28, 58 + i * 18 + 7, Slot.Section.INPUT),
                         factors -> Pair.of(
                                 factors.offsetX() + (factors.gridXSize() / 2) - factors.playerInventoryOffsetX() + finalJ * IModHelpers.get().getGuiHelpers().getSlotSize() - 22 - (factors.playerInventoryOffsetX() > 0 ? 47 : 0),
                                 factors.offsetY() + factors.gridYSize() + factors.playerInventoryOffsetY() + finalI * IModHelpers.get().getGuiHelpers().getSlotSize() - 8 + (factors.playerInventoryOffsetX() > 0 ? 68 : 0)

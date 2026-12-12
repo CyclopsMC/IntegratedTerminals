@@ -54,7 +54,7 @@ public class IngredientComponentTerminalStorageHandlerFluidStackClient implement
             } else {
                 TooltipRenderHelpers.renderTooltip(gui, guiGraphics, x, y, IModHelpers.get().getGuiHelpers().getSlotSizeInner(), IModHelpers.get().getGuiHelpers().getSlotSizeInner(), mouseX, mouseY, () -> {
                     List<Component> lines = Lists.newArrayList();
-                    lines.add(((MutableComponent) instance.getHoverName()).withStyle(instance.getFluid().getFluidType().getRarity().getStyleModifier().apply(Style.EMPTY)));
+                    lines.add(((MutableComponent) instance.getHoverName()).withStyle(instance.getFluid().getRarity().getStyleModifier().apply(Style.EMPTY)));
                     this.handler.addQuantityTooltip(lines, instance);
                     if (additionalTooltipLines != null) {
                         lines.addAll(additionalTooltipLines);

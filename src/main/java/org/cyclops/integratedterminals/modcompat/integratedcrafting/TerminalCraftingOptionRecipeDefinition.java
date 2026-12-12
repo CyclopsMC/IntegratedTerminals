@@ -27,12 +27,6 @@ public class TerminalCraftingOptionRecipeDefinition<T, M> implements ITerminalCr
     private final long estimatedTickDuration;
     private final List<ItemStack> craftingMachines;
 
-    @Deprecated // TODO: rm in next major
-    public TerminalCraftingOptionRecipeDefinition(IngredientComponent<T, M> ingredientComponent,
-                                                  IRecipeDefinition prioritizedRecipe) {
-        this(ingredientComponent, prioritizedRecipe, -1);
-    }
-
     public TerminalCraftingOptionRecipeDefinition(IngredientComponent<T, M> ingredientComponent,
                                                   IRecipeDefinition prioritizedRecipe,
                                                   long estimatedTickDuration) {

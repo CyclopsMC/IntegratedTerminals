@@ -1,6 +1,5 @@
 package org.cyclops.integratedterminals.client.gui.container.component;
 
-import net.minecraft.util.Mth;
 import org.cyclops.integratedterminals.GeneralConfig;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalCraftingPlan;
 import org.cyclops.integratedterminals.api.terminalstorage.crafting.ITerminalCraftingPlanFlat;
@@ -148,7 +147,7 @@ public class GuiCraftingPlanToggler {
 
     protected static int clamp(int value, int min, int max) {
         // The minimum wins on screens that are too small
-        return Math.max(min, Mth.clamp(value, min, max));
+        return Math.max(min, Math.clamp(value, min, max));
     }
 
     /**

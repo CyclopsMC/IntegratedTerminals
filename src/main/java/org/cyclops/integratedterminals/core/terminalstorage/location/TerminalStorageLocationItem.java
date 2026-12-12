@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
+import org.cyclops.cyclopscore.helper.IModHelpersNeoForge;
 import org.cyclops.cyclopscore.inventory.ItemLocation;
 import org.cyclops.integratedterminals.Reference;
 import org.cyclops.integratedterminals.api.terminalstorage.location.ITerminalStorageLocation;
@@ -70,7 +71,7 @@ public class TerminalStorageLocationItem implements ITerminalStorageLocation<Ite
         };
 
         // Trigger gui opening
-        player.openMenu(containerProvider, packetBuffer -> {
+        IModHelpersNeoForge.get().getMinecraftHelpers().openMenuRegistryFriendly(player, containerProvider, packetBuffer -> {
             ItemLocation.writeToPacketBuffer(packetBuffer, location);
 
             craftingOptionGuiData.writeToPacketBuffer(packetBuffer);
@@ -101,7 +102,7 @@ public class TerminalStorageLocationItem implements ITerminalStorageLocation<Ite
         };
 
         // Trigger gui opening
-        player.openMenu(containerProvider, packetBuffer -> {
+        IModHelpersNeoForge.get().getMinecraftHelpers().openMenuRegistryFriendly(player, containerProvider, packetBuffer -> {
             ItemLocation.writeToPacketBuffer(packetBuffer, location);
 
             craftingOptionGuiData.writeToPacketBuffer(packetBuffer);
