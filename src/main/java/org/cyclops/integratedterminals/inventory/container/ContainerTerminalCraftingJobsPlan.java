@@ -24,6 +24,7 @@ import org.cyclops.integratedterminals.core.part.PartTypeTerminal;
 import org.cyclops.integratedterminals.part.PartTypeTerminalCraftingJob;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 /**
@@ -127,13 +128,13 @@ public class ContainerTerminalCraftingJobsPlan extends ContainerMultipart<PartTy
         if (valueId == this.craftingPlanNotifierId) {
             try {
                 this.craftingPlan = Optional.of(IModHelpers.get().getMinecraftHelpers().valueInputFromNbt(value, player.level().registryAccess(), craftingJobGuiData.getHandler()::deserializeCraftingPlan));
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | NoSuchElementException e) {
                 this.craftingPlan = Optional.empty();
             }
         } else if (valueId == this.craftingPlanFlatNotifierId) {
             try {
                 this.craftingPlanFlat = Optional.of(IModHelpers.get().getMinecraftHelpers().valueInputFromNbt(value, player.level().registryAccess(), craftingJobGuiData.getHandler()::deserializeCraftingPlanFlat));
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | NoSuchElementException e) {
                 this.craftingPlanFlat = Optional.empty();
             }
         }
