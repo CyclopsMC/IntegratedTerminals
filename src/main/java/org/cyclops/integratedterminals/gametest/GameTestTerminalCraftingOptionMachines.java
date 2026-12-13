@@ -111,7 +111,7 @@ public class GameTestTerminalCraftingOptionMachines {
         TerminalStorageTabIngredientCraftingHandlerCraftingNetwork handler =
                 new TerminalStorageTabIngredientCraftingHandlerCraftingNetwork();
         TerminalCraftingOptionRecipeDefinition<ItemStack, Integer> craftingOption =
-                new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, createRecipe());
+                new TerminalCraftingOptionRecipeDefinition<>(IngredientComponent.ITEMSTACK, createRecipe(), -1);
 
         CompoundTag tag = serializeCraftingOption(helper, handler, craftingOption);
         helper.assertFalse(tag.contains("craftingMachines"), "Expected no crafting machines to be serialized");

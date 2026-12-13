@@ -1,7 +1,7 @@
 package org.cyclops.integratedterminals.block;
 
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedGlassBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.integratedterminals.IntegratedTerminals;
@@ -19,7 +19,7 @@ public class BlockMenrilGlassConfig extends BlockConfigCommon<IModBase> {
                 "menril_glass",
                 (eConfig, properties) -> new TintedGlassBlock(properties
                         .strength(0.3F)
-                        .sound(SoundType.GLASS)
+                        .sound(BlockSoundSets.GLASS)
                         .lightLevel((state) -> 3)
                         .noOcclusion()),
                 getDefaultItemConstructor(IntegratedTerminals._instance)

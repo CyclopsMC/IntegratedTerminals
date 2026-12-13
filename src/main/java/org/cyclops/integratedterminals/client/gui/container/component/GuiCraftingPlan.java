@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
  * A gui component for visualizing {@link CraftingOptionGuiData}.
  *
  * The using gui must call the following methods from its respective method:
- * * {@link #extractRenderState(GuiGraphicsExtractor, int, int, float)}
+ * * {@link #extractRenderState(GuiGraphicsExtractor)}
  * * {@link #drawGuiContainerBackgroundLayer(GuiGraphicsExtractor, float, int, int)}
  * * {@link #drawGuiContainerForegroundLayer(GuiGraphicsExtractor, int, int)}
  * * {@link #mouseScrolled(double, double, double, double)}}
@@ -133,7 +133,7 @@ public class GuiCraftingPlan extends AbstractWidget implements IGuiCraftingPlanV
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int p_268034_, int p_268009_, float p_268085_) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 
     }
 
@@ -297,7 +297,7 @@ public class GuiCraftingPlan extends AbstractWidget implements IGuiCraftingPlanV
         header.drawBackground(guiGraphics, guiLeft + getX(), guiTop + getY(), VIEW_WIDTH);
 
         drawGuiContainerLayer(guiGraphics, guiLeft, guiTop, ContainerScreenTerminalStorage.DrawLayer.BACKGROUND, partialTicks, mouseX, mouseY);
-        scrollBar.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        scrollBar.extractWidgetRenderState(guiGraphics);
     }
 
     public void drawGuiContainerForegroundLayer(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
@@ -350,7 +350,7 @@ public class GuiCraftingPlan extends AbstractWidget implements IGuiCraftingPlanV
             int y = this.guiTop + this.getY() + offsetY;
             offsetY += ELEMENT_HEIGHT_TOTAL;
             if (IModHelpers.get().getRenderHelpers().isPointInRegion(new Rectangle(x, y, ELEMENT_WIDTH, ELEMENT_HEIGHT), new Point((int) mouse.x(), (int) mouse.y()))) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 // Toggle children
                 for (Element child : element.getChildren()) {
                     child.setEnabled(!child.isEnabled());

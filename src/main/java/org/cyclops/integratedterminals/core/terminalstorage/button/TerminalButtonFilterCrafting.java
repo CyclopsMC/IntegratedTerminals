@@ -102,17 +102,6 @@ public class TerminalButtonFilterCrafting<T>
 
         private static final String NBT_ACTIVE_NAME = "activeName";
 
-        // TODO: rm in next major: the legacy key that held the filter type as an ordinal.
-        private static final String NBT_ACTIVE = "active";
-
-        /**
-         * The order in which the filter types were declared before {@link #ALL_CRAFTABLE_FIRST} was introduced.
-         * This is only used for reading states that were persisted by older versions,
-         * which stored the filter type by its ordinal.
-         */
-        // TODO: rm in next major, together with NBT_ACTIVE and its uses in read and write.
-        private static final FilterType[] LEGACY_ORDINALS = { ALL, STORAGE, CRAFTABLE };
-
         @Nullable
         private final IImage image;
         private final String label;
@@ -172,54 +161,28 @@ public class TerminalButtonFilterCrafting<T>
 
         /**
          * Write this filter type to the given tag.
-         *
-         * The ordinal is written as well, so that older versions can still read the state,
-         * albeit by falling back to the default for filter types they don't know about.
-         *
          * @param tag A tag.
          */
         public void write(CompoundTag tag) {
             tag.putString(NBT_ACTIVE_NAME, name());
-
-            // TODO: rm in next major: drop everything below, so that only the name is written.
-            int legacyOrdinal = 0;
-            for (int i = 0; i < LEGACY_ORDINALS.length; i++) {
-                if (LEGACY_ORDINALS[i] == this) {
-                    legacyOrdinal = i;
-                    break;
-                }
-            }
-            tag.putInt(NBT_ACTIVE, legacyOrdinal);
         }
 
         /**
          * Read a filter type from the given tag.
          *
          * Filter types are persisted by name, as ordinals are not stable across versions.
-         * States that were persisted before this was the case are read by their ordinal.
          *
          * @param tag A tag.
          * @return The persisted filter type, or the default if none could be read.
          */
         public static FilterType read(CompoundTag tag) {
-            // TODO: rm in next major: drop this if-wrapper, and read the name unconditionally,
-            //       so that a tag without a name falls through to the default below.
-            if (tag.contains(NBT_ACTIVE_NAME)) {
-                String name = tag.getStringOr(NBT_ACTIVE_NAME, "");
-                for (FilterType filterType : values()) {
-                    if (filterType.name().equals(name)) {
-                        return filterType;
-                    }
+            String name = tag.getStringOr(NBT_ACTIVE_NAME, "");
+            for (FilterType filterType : values()) {
+                if (filterType.name().equals(name)) {
+                    return filterType;
                 }
-                return getDefault();
             }
-
-            // TODO: rm in next major: drop everything below, together with LEGACY_ORDINALS.
-            int legacyOrdinal = tag.getIntOr(NBT_ACTIVE, -1);
-            if (legacyOrdinal < 0 || legacyOrdinal >= LEGACY_ORDINALS.length) {
-                return getDefault();
-            }
-            return LEGACY_ORDINALS[legacyOrdinal];
+            return getDefault();
         }
     }
 }

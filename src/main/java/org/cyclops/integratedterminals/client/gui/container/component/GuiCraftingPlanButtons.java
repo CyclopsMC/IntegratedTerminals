@@ -152,9 +152,9 @@ public class GuiCraftingPlanButtons {
         }
 
         @Override
-        public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractContents(GuiGraphicsExtractor guiGraphics) {
             this.active = activeSupplier.getAsBoolean();
-            super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
+            super.extractContents(guiGraphics);
         }
 
         @Override

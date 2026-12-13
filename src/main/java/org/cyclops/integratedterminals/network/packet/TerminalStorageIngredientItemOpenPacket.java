@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
+import org.cyclops.cyclopscore.helper.IModHelpersNeoForge;
 import org.cyclops.cyclopscore.inventory.ItemLocation;
 import org.cyclops.cyclopscore.network.CodecField;
 import org.cyclops.cyclopscore.network.PacketCodec;
@@ -90,7 +91,7 @@ public class TerminalStorageIngredientItemOpenPacket extends PacketCodec<Termina
         };
 
         // Trigger gui opening
-        player.openMenu(    containerProvider, packetBuffer -> {
+        IModHelpersNeoForge.get().getMinecraftHelpers().openMenuRegistryFriendly(player, containerProvider, packetBuffer -> {
             ItemLocation.writeToPacketBuffer(packetBuffer, itemLocation);
 
             packetBuffer.writeBoolean(true);

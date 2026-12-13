@@ -2,8 +2,8 @@ package org.cyclops.integratedterminals.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedGlassBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -25,7 +25,7 @@ public class BlockChorusGlassConfig extends BlockConfigCommon<IModBase> {
                 "chorus_glass",
                 (eConfig, properties) -> new TintedGlassBlock(properties
                         .strength(0.3F)
-                        .sound(SoundType.GLASS)
+                        .sound(BlockSoundSets.GLASS)
                         .noOcclusion()) {
                     @Override
                     public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {

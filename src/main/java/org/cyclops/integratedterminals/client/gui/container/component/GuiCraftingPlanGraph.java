@@ -662,7 +662,7 @@ public class GuiCraftingPlanGraph extends AbstractWidget implements IGuiCrafting
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 
     }
 
@@ -1083,7 +1083,7 @@ public class GuiCraftingPlanGraph extends AbstractWidget implements IGuiCrafting
 
     @Override
     public boolean mouseClicked(MouseButtonEvent mouse, boolean isDoubleClick) {
-        if (mouse.button() != 0 || !isInViewport(mouse.x(), mouse.y())) {
+        if (!mouse.isLeftMouse() || !isInViewport(mouse.x(), mouse.y())) {
             return false;
         }
         CraftingPlanGraphLayout.Placement<GuiCraftingPlan.Element> placement = getPlacementAt(mouse.x(), mouse.y());
@@ -1115,7 +1115,7 @@ public class GuiCraftingPlanGraph extends AbstractWidget implements IGuiCrafting
         if (dragDistance < CLICK_DISTANCE && element != null && !element.getChildren().isEmpty()) {
             CraftingPlanGraphLayout.Placement<GuiCraftingPlan.Element> released = getPlacementAt(mouse.x(), mouse.y());
             if (released != null && released.getNode() == element) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 toggleChildren(released);
             }
         }

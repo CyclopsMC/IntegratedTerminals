@@ -3,10 +3,10 @@ package org.cyclops.integratedterminals.client.gui.tooltip;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.cyclops.commoncapabilities.api.ingredient.IPrototypedIngredient;
 import org.cyclops.commoncapabilities.api.ingredient.IngredientComponent;
@@ -70,7 +70,7 @@ public abstract class ClientCraftingOptionSlotsTooltip implements ClientTooltipC
         for (int i = 0; i < this.slots; i++) {
             int slotX = x + (i % this.columns) * SLOT_WIDTH;
             int slotY = y + (i / this.columns) * SLOT_HEIGHT;
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, slotX, slotY, SLOT_WIDTH, SLOT_HEIGHT);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, slotX, slotY, SLOT_WIDTH, SLOT_HEIGHT);
             drawSlot(guiGraphics, i, slotX + 1, slotY + 1);
         }
     }
