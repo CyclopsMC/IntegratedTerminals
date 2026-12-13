@@ -1,8 +1,16 @@
 # Changelog for Minecraft 26.1.2
 All notable changes to this project will be documented in this file.
 
+<a name="26.1.2-1.11.4"></a>
+## [26.1.2-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.3...26.1.2-1.11.4) - 2026-12-13 14:39:29
+
+
+### Fixed
+* Fix crafting job plan crash when a running job finishes (#246)
+* Fix crash when a crafting job finishes with its plan open (#245)
+
 <a name="26.1.2-1.11.3"></a>
-## [26.1.2-1.11.3](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.2...26.1.2-1.11.3) - 2026-11-21 14:05:10
+## [26.1.2-1.11.3](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.2...26.1.2-1.11.3) - 2026-11-21 14:05:11 +0100
 
 
 ### Fixed
