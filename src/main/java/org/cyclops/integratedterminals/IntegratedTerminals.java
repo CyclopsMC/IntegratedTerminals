@@ -38,6 +38,7 @@ import org.cyclops.integratedterminals.gametest.GameTestCraftingJobNotify;
 import org.cyclops.integratedterminals.gametest.GameTestIngredientQueryMatchers;
 import org.cyclops.integratedterminals.gametest.GameTestPendingCraftingJobOutputs;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingJobFinishedEvent;
+import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingJobsPlan;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingOptionIntegratedTerminals;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingOptionMachines;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingPlanMissing;
@@ -163,6 +164,7 @@ public class IntegratedTerminals extends ModBaseNeoForge<IntegratedTerminals> {
                 GameTestIngredientQueryMatchers.class,
                 GameTestPendingCraftingJobOutputs.class,
                 GameTestTerminalCraftingJobFinishedEvent.class,
+                GameTestTerminalCraftingJobsPlan.class,
                 GameTestTerminalCraftingOptionIntegratedTerminals.class,
                 GameTestTerminalCraftingOptionMachines.class,
                 GameTestTerminalCraftingPlanMissing.class,
