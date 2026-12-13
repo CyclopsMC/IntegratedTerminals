@@ -1,8 +1,15 @@
 # Changelog for Minecraft 1.21.1
 All notable changes to this project will be documented in this file.
 
+<a name="1.21.1-1.11.4"></a>
+## [1.21.1-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.3...1.21.1-1.11.4) - 2026-12-13 14:37:56
+
+
+### Fixed
+* Fix crafting job plan crash when a running job finishes (#246)
+
 <a name="1.21.1-1.11.3"></a>
-## [1.21.1-1.11.3](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.2...1.21.1-1.11.3) - 2026-11-21 14:02:46
+## [1.21.1-1.11.3](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.2...1.21.1-1.11.3) - 2026-11-21 14:02:46 +0100
 
 
 ### Fixed
