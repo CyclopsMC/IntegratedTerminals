@@ -14,7 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.commons.lang3.tuple.Triple;
 import org.cyclops.commoncapabilities.api.capability.recipehandler.IRecipeDefinition;
@@ -41,7 +40,7 @@ import java.util.List;
  * Game tests for the crafting machines that are exposed by crafting options.
  * @author rubensworks
  */
-@GameTestHolder(Reference.MOD_ID)
+// Not a @GameTestHolder, as those are always loaded, which crashes without Integrated Crafting. Registered by IntegratedCraftingModCompatInitializer.
 @PrefixGameTestTemplate(false)
 public class GameTestTerminalCraftingOptionMachines {
 

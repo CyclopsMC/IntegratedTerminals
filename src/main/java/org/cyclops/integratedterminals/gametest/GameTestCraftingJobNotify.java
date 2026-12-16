@@ -12,7 +12,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.commons.lang3.tuple.Triple;
 import org.cyclops.commoncapabilities.IngredientComponents;
@@ -44,7 +43,7 @@ import java.util.UUID;
  * Game tests for requesting a notification when a crafting job started from a terminal is completed.
  * @author rubensworks
  */
-@GameTestHolder(Reference.MOD_ID)
+// Not a @GameTestHolder, as those are always loaded, which crashes without Integrated Crafting. Registered by IntegratedCraftingModCompatInitializer.
 @PrefixGameTestTemplate(false)
 public class GameTestCraftingJobNotify {
 
