@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.apache.commons.lang3.tuple.Triple;
@@ -30,7 +29,7 @@ import java.util.Iterator;
  * Game tests for the indication of running crafting jobs in the storage terminal.
  * @author rubensworks
  */
-@GameTestHolder(Reference.MOD_ID)
+// Not a @GameTestHolder, as those are always loaded, which crashes without Integrated Crafting. Registered by IntegratedCraftingModCompatInitializer.
 @PrefixGameTestTemplate(false)
 public class GameTestCraftingJobIndication {
 

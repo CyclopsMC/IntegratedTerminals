@@ -15,7 +15,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.commons.lang3.tuple.Triple;
 import org.cyclops.commoncapabilities.IngredientComponents;
@@ -43,7 +42,7 @@ import java.util.UUID;
  * Game tests for {@link TerminalCraftingJobFinishedEvent}.
  * @author rubensworks
  */
-@GameTestHolder(Reference.MOD_ID)
+// Not a @GameTestHolder, as those are always loaded, which crashes without Integrated Crafting. Registered by IntegratedCraftingModCompatInitializer.
 @PrefixGameTestTemplate(false)
 public class GameTestTerminalCraftingJobFinishedEvent {
 
