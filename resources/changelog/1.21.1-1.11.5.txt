@@ -1,0 +1,6 @@
+As always, don't forget to backup your world before updating!
+Requires CyclopsCore version 1.30.0 or higher.
+
+Fixes:
+* Fix storage terminal overflowing quantity past the long range (#253)
+* Only load Integrated Crafting game tests when it is present (#250)

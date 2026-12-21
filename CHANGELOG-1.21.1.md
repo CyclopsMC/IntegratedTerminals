@@ -1,8 +1,16 @@
 # Changelog for Minecraft 1.21.1
 All notable changes to this project will be documented in this file.
 
+<a name="1.21.1-1.11.5"></a>
+## [1.21.1-1.11.5](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.4...1.21.1-1.11.5) - 2026-12-21 12:47:13
+
+
+### Fixed
+* Fix storage terminal overflowing quantity past the long range (#253)
+* Only load Integrated Crafting game tests when it is present (#250)
+
 <a name="1.21.1-1.11.4"></a>
-## [1.21.1-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.3...1.21.1-1.11.4) - 2026-12-13 14:37:56
+## [1.21.1-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/1.21.1-1.11.3...1.21.1-1.11.4) - 2026-12-13 14:37:56 +0100
 
 
 ### Fixed
