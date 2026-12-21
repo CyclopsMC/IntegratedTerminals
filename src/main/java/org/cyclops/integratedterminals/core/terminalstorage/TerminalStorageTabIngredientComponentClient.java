@@ -4,6 +4,7 @@ import com.google.common.base.Predicates;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.google.common.math.LongMath;
 import it.unimi.dsi.fastutil.ints.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -648,7 +649,7 @@ public class TerminalStorageTabIngredientComponentClient<T, M>
         if (changeType != IIngredientComponentStorageObservable.Change.ADDITION) {
             quantity = -quantity;
         }
-        long newQuantity = totalQuantities.get(channel) + quantity;
+        long newQuantity = LongMath.saturatedAdd(totalQuantities.get(channel), quantity);
         totalQuantities.put(channel, newQuantity);
 
         // Confirm the predictions that this change covers.
@@ -777,7 +778,7 @@ public class TerminalStorageTabIngredientComponentClient<T, M>
     public long getMaxQuantity(int channel) {
         // Take the sum of all channels when requesting wildcard channel
         if (channel == IPositionedAddonsNetwork.WILDCARD_CHANNEL) {
-            return Arrays.stream(getChannels()).mapToLong(this::getMaxQuantity).sum();
+            return Arrays.stream(getChannels()).mapToLong(this::getMaxQuantity).reduce(0, LongMath::saturatedAdd);
         }
         return maxQuantities.get(channel);
     }

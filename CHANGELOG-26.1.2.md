@@ -1,8 +1,16 @@
 # Changelog for Minecraft 26.1.2
 All notable changes to this project will be documented in this file.
 
+<a name="26.1.2-1.11.5"></a>
+## [26.1.2-1.11.5](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.4...26.1.2-1.11.5) - 2026-12-21 12:49:27
+
+
+### Fixed
+* Fix storage terminal overflowing quantity past the long range (#253)
+* Only load Integrated Crafting game tests when it is present (#250)
+
 <a name="26.1.2-1.11.4"></a>
-## [26.1.2-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.3...26.1.2-1.11.4) - 2026-12-13 14:39:29
+## [26.1.2-1.11.4](https://github.com/CyclopsMC/IntegratedTerminals/compare/26.1.2-1.11.3...26.1.2-1.11.4) - 2026-12-13 14:39:30 +0100
 
 
 ### Fixed

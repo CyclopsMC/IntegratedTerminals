@@ -6,8 +6,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.Level;
 import org.cyclops.cyclopscore.config.ConfigHandlerCommon;
+import org.cyclops.cyclopscore.helper.IModHelpers;
 import org.cyclops.cyclopscore.infobook.IInfoBookRegistry;
 import org.cyclops.cyclopscore.init.ModBaseNeoForge;
 import org.cyclops.cyclopscore.modcompat.ModCompatLoader;
@@ -33,17 +35,11 @@ import org.cyclops.integratedterminals.core.terminalstorage.crafting.TerminalSto
 import org.cyclops.integratedterminals.core.terminalstorage.location.TerminalStorageLocationRegistry;
 import org.cyclops.integratedterminals.core.terminalstorage.location.TerminalStorageLocations;
 import org.cyclops.integratedterminals.gametest.GameTestAdvancementsIntegratedTerminals;
-import org.cyclops.integratedterminals.gametest.GameTestCraftingJobIndication;
-import org.cyclops.integratedterminals.gametest.GameTestCraftingJobNotify;
 import org.cyclops.integratedterminals.gametest.GameTestCraftingPlanWorkerPool;
 import org.cyclops.integratedterminals.gametest.GameTestIngredientQueryMatchers;
 import org.cyclops.integratedterminals.gametest.GameTestPendingCraftingJobOutputs;
-import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingJobFinishedEvent;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingJobsPlan;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingOptionIntegratedTerminals;
-import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingOptionMachines;
-import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingPlanMissing;
-import org.cyclops.integratedterminals.gametest.GameTestTerminalCraftingPlanPreview;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalStorageChannels;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalStorageClickPredictions;
 import org.cyclops.integratedterminals.gametest.GameTestTerminalStorageEnderChest;
@@ -51,6 +47,7 @@ import org.cyclops.integratedterminals.gametest.GameTestTerminalStorageIngredien
 import org.cyclops.integratedterminals.inventory.container.*;
 import org.cyclops.integratedterminals.item.ItemTerminalStoragePortableConfig;
 import org.cyclops.integratedterminals.modcompat.integratedcrafting.IntegratedCraftingModCompat;
+import org.cyclops.integratedterminals.modcompat.integratedcrafting.IntegratedCraftingModCompatInitializer;
 import org.cyclops.integratedterminals.part.PartTypes;
 import org.cyclops.integratedterminals.recipe.RecipeTerminalStoragePortableEnderUpgradeConfig;
 import org.cyclops.integratedterminals.proxy.ClientProxy;
@@ -158,24 +155,22 @@ public class IntegratedTerminals extends ModBaseNeoForge<IntegratedTerminals> {
 
     @Override
     public Class<?>[] getGameTestClasses() {
-        return new Class<?>[]{
+        Class<?>[] classes = new Class<?>[]{
                 GameTestAdvancementsIntegratedTerminals.class,
-                GameTestCraftingJobIndication.class,
-                GameTestCraftingJobNotify.class,
                 GameTestCraftingPlanWorkerPool.class,
                 GameTestIngredientQueryMatchers.class,
                 GameTestPendingCraftingJobOutputs.class,
-                GameTestTerminalCraftingJobFinishedEvent.class,
                 GameTestTerminalCraftingJobsPlan.class,
                 GameTestTerminalCraftingOptionIntegratedTerminals.class,
-                GameTestTerminalCraftingOptionMachines.class,
-                GameTestTerminalCraftingPlanMissing.class,
-                GameTestTerminalCraftingPlanPreview.class,
                 GameTestTerminalStorageChannels.class,
                 GameTestTerminalStorageClickPredictions.class,
                 GameTestTerminalStorageEnderChest.class,
                 GameTestTerminalStorageIngredientPredictions.class,
         };
+        if (IModHelpers.get().getMinecraftHelpers().isModLoaded(Reference.MOD_INTEGRATEDCRAFTING)) {
+            classes = ArrayUtils.addAll(classes, IntegratedCraftingModCompatInitializer.getGameTestClasses());
+        }
+        return classes;
     }
 
     /**
