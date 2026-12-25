@@ -148,7 +148,8 @@ public class IngredientComponentTerminalStorageHandlerFluidStack implements IIng
                     .ifPresent(fluidHandler -> {
                         IIngredientComponentStorage<FluidStack, Integer> itemStorage = getFluidStorage(storage.getComponent(), fluidHandler);
                         try (var tx = Transaction.openRoot()) {
-                            IngredientStorageHelpers.moveIngredientsIterative(itemStorage, storage, limit == -1 ? Long.MAX_VALUE : limit, tx);
+                            // Not Long.MAX_VALUE: an infinite source (creative item) into an unbounded storage would iterate for ages
+                            IngredientStorageHelpers.moveIngredientsIterative(itemStorage, storage, limit == -1 ? Integer.MAX_VALUE : limit, tx);
                             tx.commit();
                         }
 

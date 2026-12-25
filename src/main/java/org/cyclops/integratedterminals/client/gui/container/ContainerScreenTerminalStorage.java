@@ -1132,9 +1132,10 @@ public class ContainerScreenTerminalStorage<L, C extends ContainerTerminalStorag
                         quantityString = ChatFormatting.YELLOW + quantityString;
                     }
 
+                    // Slots are extracted without the GUI offset translation, so this uses screen coordinates
                     slot.drawGuiContainerLayer(this, guiGraphics, DrawLayer.BACKGROUND,
-                            0, mouseX - this.leftPos - IModHelpers.get().getGuiHelpers().getSlotSizeInner() / 4,
-                            mouseY - this.topPos - IModHelpers.get().getGuiHelpers().getSlotSizeInner() / 4, mouseX, mouseY, tab, getMenu().getSelectedChannel(), quantityString);
+                            0, mouseX - IModHelpers.get().getGuiHelpers().getSlotSizeInner() / 4,
+                            mouseY - IModHelpers.get().getGuiHelpers().getSlotSizeInner() / 4, mouseX, mouseY, tab, getMenu().getSelectedChannel(), quantityString);
                 }
             }
         });
