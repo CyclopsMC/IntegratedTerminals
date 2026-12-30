@@ -4,8 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.TintedGlassBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -23,7 +24,8 @@ public class BlockChorusGlassConfig extends BlockConfig {
         super(
                 IntegratedTerminals._instance,
                 "chorus_glass",
-                eConfig -> new TintedGlassBlock(Block.Properties.of()
+                eConfig -> new TransparentBlock(Block.Properties.of()
+                        .instrument(NoteBlockInstrument.HAT)
                         .strength(0.3F)
                         .sound(SoundType.GLASS)
                         .noOcclusion()) {
